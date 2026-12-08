@@ -2,7 +2,8 @@
 # ============================================================
 # PROJECT: AI LEGAL ADVISOR
 # MODULE: Clause Splitter Tests
-# PURPOSE: Test clause splitting and metadata preservation.
+# PURPOSE: Test clause splitting, heading recognition,
+#          and metadata preservation across PDF pages.
 # ============================================================
 
 from app.services.clause_splitter import (
@@ -109,3 +110,60 @@ def test_empty_agreement():
     result = split_into_clauses([])
 
     assert result == []
+
+
+# USE CASE: Recognize combined party and effective-date headings.
+def test_combined_parties_heading():
+
+    assert normalize_heading(
+        "1. PARTIES AND EFFECTIVE DATE"
+    ) == "PARTIES"
+
+
+# USE CASE: Recognize combined contract term and termination headings.
+def test_combined_term_termination_heading():
+
+    assert normalize_heading(
+        "3. TERM AND TERMINATION"
+    ) == "TERM"
+
+
+# USE CASE: Recognize acceptance, support, and combined dispute headings.
+def test_additional_contract_headings():
+
+    assert normalize_heading(
+        "5. ACCEPTANCE AND SUPPORT"
+    ) == "ACCEPTANCE"
+
+    assert normalize_heading(
+        "12. GOVERNING LAW AND DISPUTES"
+    ) == "DISPUTE"
+
+
+# USE CASE: Verify that a clause continuing onto another PDF page remains together.
+def test_clause_continues_across_pages():
+
+    pages = [
+        {
+            "page_number": 1,
+            "source": "agreement.pdf",
+            "text": """
+            CONFIDENTIALITY
+            The receiving party must protect confidential information.
+            """
+        },
+        {
+            "page_number": 2,
+            "source": "agreement.pdf",
+            "text": """
+            These obligations continue for three years after termination.
+            """
+        }
+    ]
+
+    result = split_into_clauses(pages)
+
+    assert len(result) == 1
+    assert result[0]["clause_type"] == "CONFIDENTIALITY"
+    assert "three years" in result[0]["text"]
+    assert result[0]["page_number"] == 1

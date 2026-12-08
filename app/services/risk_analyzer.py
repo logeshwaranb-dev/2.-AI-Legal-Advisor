@@ -37,13 +37,38 @@ REQUIRED_CLAUSES = {
 }
 
 
-# USE CASE: Identify required contract clauses by checking recognized clause headings.
+# USE CASE: Get all categories assigned to a clause, supporting both old and new clause formats.
+def get_clause_categories(clause: dict) -> set[str]:
+
+    categories = set()
+
+    clause_type = clause.get("clause_type")
+
+    if clause_type:
+        categories.add(str(clause_type).strip().upper())
+
+    clause_types = clause.get("clause_types", [])
+
+    if isinstance(clause_types, list):
+
+        categories.update(
+            str(category).strip().upper()
+            for category in clause_types
+            if category
+        )
+
+    return categories
+
+
+# USE CASE: Identify required contract clauses by checking all recognized clause categories.
 def detect_missing_clauses(clauses: list[dict]) -> list[dict]:
 
-    detected_headings = {
-        str(clause.get("clause_type", "")).strip().upper()
-        for clause in clauses
-    }
+    detected_headings = set()
+
+    for clause in clauses:
+        detected_headings.update(
+            get_clause_categories(clause)
+        )
 
     missing_clauses = []
 
@@ -210,7 +235,6 @@ def detect_payment_contradictions(clauses: list[dict]) -> list[dict]:
         for item in payment_deadlines
     }
 
-    # One or zero different deadlines cannot establish an inconsistency.
     if len(unique_deadlines) <= 1:
         return []
 

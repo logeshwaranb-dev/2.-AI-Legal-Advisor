@@ -10,6 +10,7 @@ from chromadb.utils.embedding_functions import (
     SentenceTransformerEmbeddingFunction
 )
 
+
 # USE CASE: Initialize ChromaDB with a local PyTorch embedding model.
 def initialize_vector_store():
 
@@ -31,7 +32,7 @@ def initialize_vector_store():
     return collection
 
 
-# USE CASE: Store agreement clauses as semantic embeddings in ChromaDB.
+# USE CASE: Store the latest version of a contract without retaining stale clauses.
 def store_clauses(clauses: list[dict], source: str):
 
     if not clauses:
@@ -49,6 +50,12 @@ def store_clauses(clauses: list[dict], source: str):
 
         metadatas.append({
             "clause_type": clause["clause_type"],
+            "clause_types": ", ".join(
+                clause.get(
+                    "clause_types",
+                    [clause["clause_type"]]
+                )
+            ),
             "page_number": (
                 clause["page_number"]
                 if clause["page_number"] is not None
@@ -59,6 +66,12 @@ def store_clauses(clauses: list[dict], source: str):
 
         ids.append(f"{source}_{clause['clause_id']}")
 
+    # Remove older records belonging to this exact source.
+    collection.delete(
+        where={"source": source}
+    )
+
+    # Insert the latest contract clauses.
     collection.upsert(
         ids=ids,
         documents=documents,

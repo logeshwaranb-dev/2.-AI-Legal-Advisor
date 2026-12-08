@@ -15,19 +15,19 @@ def retrieve_relevant_clauses(
     top_k: int = 3
 ) -> list[dict]:
 
-    if not question.strip():
+    if not isinstance(question, str) or not question.strip():
         raise ValueError("Question cannot be empty.")
 
-    if not source.strip():
+    if not isinstance(source, str) or not source.strip():
         raise ValueError("Contract source cannot be empty.")
 
-    if top_k < 1:
-        raise ValueError("top_k must be at least 1.")
+    if not isinstance(top_k, int) or isinstance(top_k, bool) or top_k < 1:
+        raise ValueError("top_k must be a positive integer.")
 
     collection = initialize_vector_store()
 
     results = collection.query(
-        query_texts=[question],
+        query_texts=[question.strip()],
         n_results=top_k,
         where={"source": source}
     )
@@ -37,13 +37,26 @@ def retrieve_relevant_clauses(
     if not results["documents"] or not results["documents"][0]:
         return retrieved_clauses
 
-    for index, document in enumerate(results["documents"][0]):
+    documents = results["documents"][0]
+    metadatas = results["metadatas"][0]
 
-        metadata = results["metadatas"][0][index]
+    for index, document in enumerate(documents):
+
+        metadata = metadatas[index]
+
+        clause_types = metadata.get("clause_types", "")
+
+        if isinstance(clause_types, str):
+            clause_types = [
+                category.strip()
+                for category in clause_types.split(",")
+                if category.strip()
+            ]
 
         retrieved_clauses.append({
             "text": document,
             "clause_type": metadata.get("clause_type"),
+            "clause_types": clause_types,
             "page_number": metadata.get("page_number"),
             "source": metadata.get("source")
         })
