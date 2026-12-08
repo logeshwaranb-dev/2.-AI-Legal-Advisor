@@ -1,10 +1,3 @@
-
-# ============================================================
-# PROJECT: AI LEGAL ADVISOR
-# MODULE: API Routes
-# PURPOSE: Expose contract upload and question-answer APIs.
-# ============================================================
-
 import os
 
 from pathlib import Path
