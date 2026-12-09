@@ -46,7 +46,7 @@ class ContractQuestionRequest(BaseModel):
     )
 
 
-# USE CASE: Upload a PDF or DOCX contract, process it, and return its summary and risk report.
+# Upload a PDF or DOCX contract risk report.
 @router.post("/upload")
 async def upload_contract(file: UploadFile = File(...)):
 
@@ -100,7 +100,7 @@ async def upload_contract(file: UploadFile = File(...)):
         await file.close()
 
 
-# USE CASE: Answer a user's contract question using retrieved evidence and the configured LLM.
+# Answer a user's contract question
 @router.post("/ask")
 def ask_contract_question(request: ContractQuestionRequest):
 
