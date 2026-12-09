@@ -3,7 +3,7 @@ from reportlab.lib.pagesizes import A4
 from reportlab.pdfgen import canvas
 from pathlib import Path
 
-# USE CASE: Create a synthetic rental agreement PDF for project testing.
+# Create a synthetic rental agreement PDF for project testing.
 def create_sample_agreement():
 
     output_path = Path("data/sample_agreements/test_rental.pdf")
