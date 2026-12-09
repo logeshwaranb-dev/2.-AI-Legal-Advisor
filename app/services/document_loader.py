@@ -1,9 +1,4 @@
-
-# ============================================================
-# PROJECT: AI LEGAL ADVISOR
-# MODULE: Document Loader
-# PURPOSE: Extract text from PDF and Word agreements.
-# ============================================================
+# Extract text from PDF and Word agreements.
 
 from pathlib import Path
 
@@ -12,11 +7,9 @@ from docx import Document
 from docx.table import Table
 from docx.text.paragraph import Paragraph
 
-
 SUPPORTED_EXTENSIONS = {".pdf", ".docx"}
 
-
-# USE CASE: Extract selectable text from every PDF page while preserving page numbers.
+#Extract selectable text from every PDF page while preserving page numbers.
 def extract_pdf(file_path: str) -> list[dict]:
 
     pages = []
@@ -44,7 +37,7 @@ def extract_pdf(file_path: str) -> list[dict]:
     return pages
 
 
-# USE CASE: Extract paragraphs and tables from a Word document in their original order.
+# Extract paragraphs and tables from a Word document.
 def extract_container_text(container) -> list[str]:
 
     content = []
@@ -82,7 +75,7 @@ def extract_container_text(container) -> list[str]:
     return content
 
 
-# USE CASE: Extract paragraphs, tables, headers, and footers from a Word agreement.
+# Extract paragraphs, tables, headers, and footers from a Word agreement.
 def extract_docx(file_path: str) -> list[dict]:
 
     document = Document(file_path)
@@ -138,7 +131,7 @@ def extract_docx(file_path: str) -> list[dict]:
     }]
 
 
-# USE CASE: Validate the uploaded file and select the correct document extractor.
+#Validate the uploaded file and select the correct document extractor.
 def extract_document(file_path: str) -> list[dict]:
 
     path = Path(file_path)
