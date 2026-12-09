@@ -1,10 +1,5 @@
 
-# ============================================================
-# PROJECT: AI LEGAL ADVISOR
-# MODULE: Clause Splitter Tests
-# PURPOSE: Test clause splitting, heading recognition,
-#          and metadata preservation across PDF pages.
-# ============================================================
+#Test clause splitting, heading recognition and metadata preservation across PDF pages.
 
 from app.services.clause_splitter import (
     is_clause_heading,
@@ -13,7 +8,7 @@ from app.services.clause_splitter import (
 )
 
 
-# USE CASE: Verify that common and numbered legal headings are identified.
+# Verify that common and numbered legal headings are identified.
 def test_clause_heading_detection():
 
     assert is_clause_heading("PAYMENT TERMS") is True
@@ -25,7 +20,7 @@ def test_clause_heading_detection():
     assert is_clause_heading("Some ordinary sentence") is False
 
 
-# USE CASE: Verify that recognized headings are normalized into consistent categories.
+# Verify that recognized headings are normalized into consistent categories.
 def test_normalize_heading():
 
     assert normalize_heading("1. PAYMENT TERMS") == "PAYMENT"
@@ -35,7 +30,7 @@ def test_normalize_heading():
     assert normalize_heading("Some ordinary sentence") is None
 
 
-# USE CASE: Verify that agreement text is divided into separate clauses.
+# Verify that agreement text is divided into separate clauses.
 def test_split_into_clauses():
 
     pages = [{
@@ -66,7 +61,7 @@ def test_split_into_clauses():
     assert result[3]["clause_type"] == "TERMINATION"
 
 
-# USE CASE: Verify that source and page metadata are preserved.
+# Verify that source and page metadata are preserved.
 def test_clause_metadata():
 
     pages = [{
@@ -86,7 +81,7 @@ def test_clause_metadata():
     assert result[0]["source"] == "service_agreement.pdf"
 
 
-# USE CASE: Verify that the final clause is saved.
+# Verify that the final clause is saved.
 def test_last_clause_is_saved():
 
     pages = [{
@@ -104,7 +99,7 @@ def test_last_clause_is_saved():
     assert "12000" in result[0]["text"]
 
 
-# USE CASE: Verify that empty agreement text returns no clauses.
+# Verify that empty agreement text returns no clauses.
 def test_empty_agreement():
 
     result = split_into_clauses([])
@@ -112,7 +107,7 @@ def test_empty_agreement():
     assert result == []
 
 
-# USE CASE: Recognize combined party and effective-date headings.
+# Recognize combined party and effective-date headings.
 def test_combined_parties_heading():
 
     assert normalize_heading(
@@ -120,7 +115,7 @@ def test_combined_parties_heading():
     ) == "PARTIES"
 
 
-# USE CASE: Recognize combined contract term and termination headings.
+# Recognize combined contract term and termination headings.
 def test_combined_term_termination_heading():
 
     assert normalize_heading(
@@ -128,7 +123,7 @@ def test_combined_term_termination_heading():
     ) == "TERM"
 
 
-# USE CASE: Recognize acceptance, support, and combined dispute headings.
+# Recognize acceptance, support, and combined dispute headings.
 def test_additional_contract_headings():
 
     assert normalize_heading(
@@ -140,7 +135,7 @@ def test_additional_contract_headings():
     ) == "DISPUTE"
 
 
-# USE CASE: Verify that a clause continuing onto another PDF page remains together.
+# Verify that a clause continuing onto another PDF page remains together.
 def test_clause_continues_across_pages():
 
     pages = [
