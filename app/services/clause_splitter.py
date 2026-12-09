@@ -1,13 +1,5 @@
 
-# ============================================================
-# PROJECT: AI LEGAL ADVISOR
-# MODULE: Clause Splitter
-# PURPOSE: Split agreement text into clauses while preserving
-#          multiple categories, page numbers, and source metadata.
-# ============================================================
-
 import re
-
 
 HEADING_PATTERNS = {
     "PARTIES": [
@@ -112,7 +104,7 @@ HEADING_PATTERNS = {
 }
 
 
-# USE CASE: Remove section numbering and punctuation from a heading.
+# Remove section numbering and punctuation from a heading.
 def clean_heading(line: str) -> str:
 
     cleaned_line = line.strip()
@@ -128,7 +120,7 @@ def clean_heading(line: str) -> str:
     return cleaned_line.upper()
 
 
-# USE CASE: Find every recognized category represented by a legal heading.
+# Find the represented by a legal heading.
 def get_heading_categories(line: str) -> list[str]:
 
     normalized_line = clean_heading(line)
@@ -153,7 +145,7 @@ def get_heading_categories(line: str) -> list[str]:
     return categories
 
 
-# USE CASE: Return the primary category for backward compatibility.
+#Return the primary category for backward compatibility.
 def normalize_heading(line: str) -> str | None:
 
     categories = get_heading_categories(line)
@@ -161,7 +153,7 @@ def normalize_heading(line: str) -> str | None:
     if categories:
         return categories[0]
 
-    # Numbered headings without a specific category are general clauses.
+    # Numbered headings without a specific category.
     if re.match(
         r"^\d+(?:\.\d+)*[.)]?\s+\S",
         line.strip()
@@ -171,13 +163,13 @@ def normalize_heading(line: str) -> str | None:
     return None
 
 
-# USE CASE: Identify whether a line represents a legal clause heading.
+#Identify whether a line represents a legal clause heading.
 def is_clause_heading(line: str) -> bool:
 
     return normalize_heading(line) is not None
 
 
-# USE CASE: Save a clause with all recognized categories and source metadata.
+#Save a clause with all recognized categories and source metadata.
 def create_clause(
     clause_lines: list[str],
     page_number: int | None,
@@ -202,7 +194,7 @@ def create_clause(
     }
 
 
-# USE CASE: Split extracted agreement pages into clauses while preserving page continuations and multiple categories.
+#Split extracted agreement pages into clauses while preserving page continuations and multiple categories.
 def split_into_clauses(pages: list[dict]) -> list[dict]:
 
     clauses = []
