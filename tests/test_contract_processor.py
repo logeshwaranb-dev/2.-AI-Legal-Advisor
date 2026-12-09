@@ -1,11 +1,11 @@
 
 from docx import Document
 
-from app.services.contract_processor import process_contract
+from app.services import contract_processor
 
 
-# USE CASE: Verify that a DOCX agreement is extracted, split, stored, and analyzed for potential risks.
-def test_process_contract(tmp_path):
+# USE CASE: Verify the contract processing pipeline without making external Gemini API calls.
+def test_process_contract(tmp_path, monkeypatch):
 
     # Create a sample agreement.
     file_path = tmp_path / "integration_agreement.docx"
@@ -27,8 +27,38 @@ def test_process_contract(tmp_path):
 
     document.save(file_path)
 
-    # Process the agreement using our pipeline.
-    result = process_contract(str(file_path))
+    # Mock vector storage to avoid Gemini embedding API calls.
+    def fake_store_clauses(clauses, source):
+        assert source == "integration_agreement.docx"
+        assert len(clauses) >= 3
+        return len(clauses)
+
+    # Mock summarization to avoid Gemini LLM API calls.
+    def fake_generate_contract_summary(clauses):
+        assert len(clauses) >= 3
+
+        return {
+            "PARTIES": {
+                "answer": "The agreement is between the owner and tenant.",
+                "evidence": [],
+                "status": "success"
+            }
+        }
+
+    monkeypatch.setattr(
+        contract_processor,
+        "store_clauses",
+        fake_store_clauses
+    )
+
+    monkeypatch.setattr(
+        contract_processor,
+        "generate_contract_summary",
+        fake_generate_contract_summary
+    )
+
+    # Process the agreement using the actual processing pipeline.
+    result = contract_processor.process_contract(str(file_path))
 
     print("\nContract processing result:", result)
 
@@ -38,6 +68,10 @@ def test_process_contract(tmp_path):
     assert result["total_clauses"] >= 3
     assert result["stored_clauses"] == result["total_clauses"]
     assert result["status"] == "success"
+
+    # Verify that the contract summary is included.
+    assert "contract_summary" in result
+    assert "PARTIES" in result["contract_summary"]
 
     # Verify that the risk report is included.
     assert "risk_report" in result
