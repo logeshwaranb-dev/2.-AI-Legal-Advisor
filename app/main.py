@@ -1,7 +1,5 @@
 from fastapi import FastAPI
-
 from app.api.routes import router
-
 
 app = FastAPI(
     title="AI Legal Advisor",
@@ -10,7 +8,6 @@ app = FastAPI(
 )
 
 app.include_router(router)
-
 
 # the API server is running.
 @app.get("/")
