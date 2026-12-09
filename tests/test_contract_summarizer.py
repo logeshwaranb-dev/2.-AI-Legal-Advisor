@@ -1,9 +1,5 @@
 
-# ============================================================
-# PROJECT: AI LEGAL ADVISOR
-# MODULE: Contract Summarizer Tests
-# PURPOSE: Test contract summary filtering, preparation, and generation.
-# ============================================================
+# Test contract summary filtering, preparation, and generation.
 
 from unittest.mock import patch
 
@@ -13,8 +9,7 @@ from app.services.contract_summarizer import (
     generate_contract_summary
 )
 
-
-# USE CASE: Verify that only clauses matching the requested category are returned.
+# Verify that only clauses matching the requested category are returned.
 def test_get_clauses_by_category():
 
     clauses = [
@@ -51,7 +46,7 @@ def test_get_clauses_by_category():
     assert "INR 12000" in result[0]["text"]
 
 
-# USE CASE: Verify that an unavailable category returns an empty list.
+# Verify that an unavailable category returns an empty list.
 def test_get_clauses_by_category_not_found():
 
     clauses = [
@@ -72,7 +67,7 @@ def test_get_clauses_by_category_not_found():
     assert result == []
 
 
-# USE CASE: Verify that an empty contract produces no matching clauses.
+# Verify that an empty contract produces no matching clauses.
 def test_get_clauses_by_category_empty_input():
 
     result = get_clauses_by_category(
@@ -83,7 +78,7 @@ def test_get_clauses_by_category_empty_input():
     assert result == []
 
 
-# USE CASE: Verify that summary preparation includes all seven required categories.
+# Verify that summary preparation includes all seven required categories.
 def test_prepare_contract_summary_includes_all_categories():
 
     result = prepare_contract_summary(clauses=[])
@@ -101,7 +96,7 @@ def test_prepare_contract_summary_includes_all_categories():
     assert list(result.keys()) == expected_categories
 
 
-# USE CASE: Verify that matching clauses are marked as found with original evidence.
+# Verify that matching clauses are marked as found with original evidence.
 def test_prepare_contract_summary_found_clause():
 
     clauses = [
@@ -120,7 +115,7 @@ def test_prepare_contract_summary_found_clause():
     assert result["PAYMENT"]["evidence"] == [clauses[0]]
 
 
-# USE CASE: Verify that missing categories are marked as not found with empty evidence.
+# Verify that missing categories are marked as not found with empty evidence.
 def test_prepare_contract_summary_missing_clause():
 
     clauses = [
@@ -139,7 +134,7 @@ def test_prepare_contract_summary_missing_clause():
     assert result["RENEWAL"]["evidence"] == []
 
 
-# USE CASE: Verify that mock mode generates summaries without calling Gemini.
+# Verify that mock mode generates summaries without calling Gemini.
 def test_generate_contract_summary_mock_mode(monkeypatch):
 
     monkeypatch.setenv("LLM_MODE", "mock")
@@ -164,7 +159,7 @@ def test_generate_contract_summary_mock_mode(monkeypatch):
     assert result["RENEWAL"]["evidence"] == []
 
 
-# USE CASE: Verify that an empty contract does not generate unnecessary LLM requests.
+# Verify that an empty contract does not generate unnecessary LLM requests.
 def test_generate_contract_summary_empty_contract(monkeypatch):
 
     monkeypatch.setenv("LLM_MODE", "mock")
@@ -180,7 +175,7 @@ def test_generate_contract_summary_empty_contract(monkeypatch):
         assert result[category]["evidence"] == []
 
 
-# USE CASE: Verify that Gemini mode uses the Gemini service and preserves its answer and evidence.
+# Verify that Gemini mode uses the Gemini service and preserves its answer and evidence.
 def test_generate_contract_summary_gemini_mode(monkeypatch):
 
     monkeypatch.setenv("LLM_MODE", "gemini")
