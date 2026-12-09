@@ -1,12 +1,7 @@
 
-# ============================================================
-# PROJECT: AI LEGAL ADVISOR
-# MODULE: Risk Analyzer
-# PURPOSE: Detect missing and potentially risky contract clauses.
-# ============================================================
+# Detect missing and potentially risky contract clauses.
 
 import re
-
 
 # Required clause headings recognized by the clause splitter.
 REQUIRED_CLAUSES = {
@@ -37,7 +32,7 @@ REQUIRED_CLAUSES = {
 }
 
 
-# USE CASE: Get all categories assigned to a clause, supporting both old and new clause formats.
+# Get all categories assigned to a clause, supporting both old and new clause formats.
 def get_clause_categories(clause: dict) -> set[str]:
 
     categories = set()
@@ -60,7 +55,7 @@ def get_clause_categories(clause: dict) -> set[str]:
     return categories
 
 
-# USE CASE: Identify required contract clauses by checking all recognized clause categories.
+# Identify required contract clauses by checking all recognized clause categories.
 def detect_missing_clauses(clauses: list[dict]) -> list[dict]:
 
     detected_headings = set()
@@ -95,7 +90,7 @@ def detect_missing_clauses(clauses: list[dict]) -> list[dict]:
     return missing_clauses
 
 
-# USE CASE: Detect potentially risky wording involving liability and termination.
+# Detect potentially risky wording involving liability and termination.
 def detect_risky_clauses(clauses: list[dict]) -> list[dict]:
 
     risk_patterns = [
@@ -169,7 +164,7 @@ def detect_risky_clauses(clauses: list[dict]) -> list[dict]:
     return findings
 
 
-# USE CASE: Extract deadlines that are explicitly connected to payment obligations.
+# Extract deadlines that are explicitly connected to payment obligations.
 def extract_payment_deadlines(clause: dict) -> list[dict]:
 
     clause_text = str(clause.get("text", ""))
@@ -203,7 +198,7 @@ def extract_payment_deadlines(clause: dict) -> list[dict]:
     return deadlines
 
 
-# USE CASE: Identify different payment deadlines and report them for manual review.
+# Identify different payment deadlines and report them for manual review.
 def detect_payment_contradictions(clauses: list[dict]) -> list[dict]:
 
     payment_deadlines = []
@@ -265,7 +260,7 @@ def detect_payment_contradictions(clauses: list[dict]) -> list[dict]:
     ]
 
 
-# USE CASE: Run all available rule-based checks and return a consolidated contract risk report.
+# Run all available rule-based checks and return a consolidated contract risk report.
 def analyze_contract_risks(clauses: list[dict]) -> dict:
 
     if not isinstance(clauses, list):
