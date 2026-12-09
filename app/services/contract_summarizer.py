@@ -1,9 +1,4 @@
-
-# ============================================================
-# PROJECT: AI LEGAL ADVISOR
-# MODULE: Contract Summarizer
-# PURPOSE: Organize and summarize contract clauses using RAG.
-# ============================================================
+#Organize and summarize contract clauses using RAG.
 
 import os
 
@@ -24,7 +19,7 @@ SUMMARY_CATEGORIES = [
 ]
 
 
-# USE CASE: Get all categories assigned to a clause while supporting old and new clause formats.
+#Get all categories assigned to a clause.
 def get_clause_categories(clause: dict) -> set[str]:
 
     categories = set()
@@ -47,7 +42,7 @@ def get_clause_categories(clause: dict) -> set[str]:
     return categories
 
 
-# USE CASE: Retrieve only the clauses relevant to a requested contract summary category.
+#Retrieve only the clauses relevant to a requested contract summary category.
 def get_clauses_by_category(
     clauses: list[dict],
     category: str
@@ -67,7 +62,7 @@ def get_clauses_by_category(
     return matching_clauses
 
 
-# USE CASE: Organize contract clauses into summary categories while preserving existing metadata.
+#Organize contract clauses into summary categories.
 def prepare_contract_summary(clauses: list[dict]) -> dict:
 
     summary = {}
@@ -112,7 +107,7 @@ def prepare_contract_summary(clauses: list[dict]) -> dict:
     return summary
 
 
-# USE CASE: Generate an evidence-grounded summary for each available contract category.
+#Generate an evidence-grounded summary for each available contract category.
 def generate_contract_summary(clauses: list[dict]) -> dict:
 
     prepared_summary = prepare_contract_summary(clauses)
