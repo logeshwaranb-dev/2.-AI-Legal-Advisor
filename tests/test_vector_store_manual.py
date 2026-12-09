@@ -5,7 +5,7 @@ from app.database.vector_store import (
 )
 
 
-# USE CASE: Verify that contract clauses can be embedded and stored.
+# Verify that contract clauses can be embedded and stored.
 def test_store_contract_clauses():
 
     sample_clauses = [
@@ -37,7 +37,7 @@ def test_store_contract_clauses():
     assert stored_count == 2
 
 
-# USE CASE: Verify that natural-language questions retrieve relevant contract clauses.
+# Verify that natural-language questions retrieve relevant contract clauses.
 def test_search_contract_clauses():
 
     collection = initialize_vector_store()
@@ -54,7 +54,7 @@ def test_search_contract_clauses():
     assert "12000" in results["documents"][0][0]
 
 
-# USE CASE: Verify that replacing a contract removes stale clauses without affecting other contracts.
+# Verify that replacing a contract removes stale clauses without affecting other contracts.
 def test_replace_contract_clauses():
 
     collection = initialize_vector_store()
