@@ -4,7 +4,7 @@ from docx import Document
 from app.services import contract_processor
 
 
-# USE CASE: Verify the contract processing pipeline without making external Gemini API calls.
+# Verify the contract processing pipeline without making external Gemini API calls.
 def test_process_contract(tmp_path, monkeypatch):
 
     # Create a sample agreement.
