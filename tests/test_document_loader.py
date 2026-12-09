@@ -1,9 +1,5 @@
 
-# ============================================================
-# PROJECT: AI LEGAL ADVISOR
-# MODULE: Document Loader Tests
-# PURPOSE: Test PDF and DOCX extraction functionality.
-# ============================================================
+# Test PDF and DOCX extraction functionality.
 
 import pymupdf as fitz
 import pytest
@@ -12,8 +8,7 @@ from docx import Document
 
 from app.services.document_loader import extract_document
 
-
-# USE CASE: Create a temporary PDF agreement for testing.
+#  Create a temporary PDF agreement for testing.
 def create_pdf(path):
 
     pdf = fitz.open()
@@ -29,7 +24,7 @@ def create_pdf(path):
     pdf.close()
 
 
-# USE CASE: Create a temporary Word agreement for testing.
+# Create a temporary Word agreement for testing.
 def create_docx(path):
 
     document = Document()
@@ -41,7 +36,7 @@ def create_docx(path):
     document.save(path)
 
 
-# USE CASE: Verify that PDF text and page numbers are extracted correctly.
+# Verify that PDF text and page numbers are extracted correctly.
 def test_pdf_extraction(tmp_path):
 
     file_path = tmp_path / "sample.pdf"
@@ -55,7 +50,7 @@ def test_pdf_extraction(tmp_path):
     assert "12000" in result[0]["text"]
 
 
-# USE CASE: Verify that Word document text is extracted correctly.
+# Verify that Word document text is extracted correctly.
 def test_docx_extraction(tmp_path):
 
     file_path = tmp_path / "sample.docx"
@@ -68,14 +63,14 @@ def test_docx_extraction(tmp_path):
     assert result[0]["page_number"] is None
 
 
-# USE CASE: Verify that missing files produce a clear error.
+# Verify that missing files produce a clear error.
 def test_missing_file():
 
     with pytest.raises(FileNotFoundError):
         extract_document("missing.pdf")
 
 
-# USE CASE: Verify that unsupported document formats are rejected.
+# Verify that unsupported document formats are rejected.
 def test_unsupported_file(tmp_path):
 
     file_path = tmp_path / "sample.txt"
@@ -86,7 +81,7 @@ def test_unsupported_file(tmp_path):
         extract_document(str(file_path))
 
 
-# USE CASE: Verify that empty uploaded files are rejected.
+# Verify that empty uploaded files are rejected.
 def test_empty_file(tmp_path):
 
     file_path = tmp_path / "empty.pdf"
@@ -98,7 +93,7 @@ def test_empty_file(tmp_path):
 
 
 
-# USE CASE: Verify that contract details stored inside Word tables are extracted.
+# Verify that contract details stored inside Word tables are extracted.
 def test_docx_table_extraction(tmp_path):
 
     file_path = tmp_path / "table_agreement.docx"
@@ -131,7 +126,7 @@ def test_docx_table_extraction(tmp_path):
 
 
 
-# USE CASE: Verify that Word document headers and footers are extracted.
+# Verify that Word document headers and footers are extracted.
 def test_docx_header_footer_extraction(tmp_path):
 
     file_path = tmp_path / "header_footer_agreement.docx"
