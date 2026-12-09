@@ -18,9 +18,9 @@ st.set_page_config(
 )
 
 
-# USE CASE: Display a consistent application heading and explain the tool's limitations.
+# Display a consistent application heading and explain the tool's limitations.
 def display_header():
-    st.title("⚖️ AI Legal Advisor")
+    st.title(" AI Legal Advisor")
     st.write(
         "Upload an agreement, review its key terms and potential risks, "
         "and ask questions using contract evidence."
@@ -31,7 +31,7 @@ def display_header():
     )
 
 
-# USE CASE: Send an uploaded PDF or DOCX contract to the FastAPI backend.
+# Send an uploaded PDF or DOCX contract to the FastAPI backend.
 def upload_contract(uploaded_file):
     try:
         files = {
@@ -56,7 +56,7 @@ def upload_contract(uploaded_file):
         return None
 
 
-# USE CASE: Display the contract summary returned by the backend.
+# Display the contract summary returned by the backend.
 def display_summary(summary):
     st.subheader("Contract Summary")
 
@@ -85,7 +85,7 @@ def display_summary(summary):
                         st.write(item)
 
 
-# USE CASE: Display missing clauses, risky clauses, and potential contradictions.
+# Display missing clauses, risky clauses, and potential contradictions.
 def display_risk_report(risk_report):
     st.subheader("Contract Risk Analysis")
 
@@ -146,7 +146,7 @@ def display_risk_report(risk_report):
                 st.divider()
 
 
-# USE CASE: Ask a question about the uploaded contract using the backend RAG endpoint.
+# Ask a question about the uploaded contract using the backend RAG endpoint.
 def ask_contract_question(filename, question):
     try:
         response = requests.post(
@@ -167,7 +167,7 @@ def ask_contract_question(filename, question):
         return None
 
 
-# USE CASE: Format the contract summary and risk findings into a downloadable review report.
+# Format the contract summary and risk findings into a downloadable review report.
 def generate_review_report(filename, result):
     summary = result.get("contract_summary", {})
     risk_report = result.get("risk_report", {})
@@ -249,7 +249,7 @@ def generate_review_report(filename, result):
     return "\n".join(lines)
 
 
-# USE CASE: Run the Streamlit application and manage the contract review workflow.
+# Run the Streamlit application and manage the contract review workflow.
 def main():
     display_header()
 
