@@ -1,7 +1,6 @@
 
-# ==========================================
+
 # AI LEGAL ADVISOR - PROJECT REQUIREMENTS
-# ==========================================
 
 # Backend API
 fastapi==0.165.2
