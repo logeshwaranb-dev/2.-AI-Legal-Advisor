@@ -1,23 +1,15 @@
-
-# ============================================================
-# PROJECT: AI LEGAL ADVISOR
-# MODULE: LLM Service
-# PURPOSE: Generate privacy-conscious contract answers.
-# ============================================================
+# Generate privacy-conscious contract answers.
 
 import os
 import time
-
 from dotenv import load_dotenv
 from google import genai
 
 from app.services.pii_masker import mask_pii
 
-
 load_dotenv()
 
-
-# USE CASE: Generate a deterministic mock answer from retrieved contract clauses.
+# Generate a deterministic answer from retrieved contract clauses.
 def generate_mock_answer(
     question: str,
     retrieved_clauses: list[dict]
@@ -55,7 +47,7 @@ def generate_mock_answer(
     }
 
 
-# USE CASE: Create a Gemini API client using the API key stored in the environment.
+# Create a Gemini API client using the API key stored in the environment.
 def get_gemini_client():
 
     api_key = os.getenv("GEMINI_API_KEY")
@@ -68,7 +60,7 @@ def get_gemini_client():
     return genai.Client(api_key=api_key)
 
 
-# USE CASE: Generate a contract answer using masked retrieved evidence.
+# Generate a contract answer using masked retrieved evidence.
 def generate_gemini_answer(
     question: str,
     retrieved_clauses: list[dict]
@@ -85,7 +77,7 @@ def generate_gemini_answer(
             "status": "not_found"
         }
 
-    # Step 1: Preserve original evidence for the review result.
+    # Preserve original evidence for the review result.
     evidence = []
 
     for clause in retrieved_clauses:
@@ -96,10 +88,9 @@ def generate_gemini_answer(
             "page_number": clause.get("page_number")
         })
 
-    # Step 2: Mask personal information before sending data externally.
     masked_question = mask_pii(question)
 
-    masked_evidence = []
+    masked_evidence = []                             # Mask personal information before sending data externally.
 
     for item in evidence:
         masked_evidence.append({
@@ -107,15 +98,15 @@ def generate_gemini_answer(
             "quote": mask_pii(item["quote"] or "")
         })
 
-    # Step 3: Prepare masked contract context.
+    # Prepare masked contract context.
     context = "\n\n".join(
         f"CLAUSE {index + 1}:\n{item['quote']}"
         for index, item in enumerate(masked_evidence)
     )
 
-    # Step 4: Prepare the prompt.
+    # Prepare the prompt.
     prompt = f"""
-You are an AI assistant for contract review.
+You are an AI assistant for contract review.     
 
 IMPORTANT RULES:
 
@@ -141,7 +132,7 @@ RETRIEVED CONTRACT EVIDENCE:
 Provide your answer based only on the supplied evidence.
 """
 
-    # Step 5: Initialize Gemini.
+    # Initialize Gemini.
     client = get_gemini_client()
 
     model_name = os.getenv("GEMINI_MODEL")
@@ -151,7 +142,7 @@ Provide your answer based only on the supplied evidence.
             "GEMINI_MODEL is missing from the .env file."
         )
 
-    # Step 6: Generate the answer with retry handling.
+    # Generate the answer with retry handling.
     answer = None
 
     for attempt in range(3):
@@ -189,7 +180,7 @@ Provide your answer based only on the supplied evidence.
             else:
                 raise
 
-    # Step 7: Return the answer and original supporting evidence.
+    # Return the answer and original supporting evidence.
     return {
         "question": question,
         "answer": answer.strip(),
