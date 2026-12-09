@@ -1,10 +1,3 @@
-
-# ============================================================
-# PROJECT: AI LEGAL ADVISOR
-# MODULE: Vector Store
-# PURPOSE: Store and search contract clause embeddings.
-# ============================================================
-
 import os
 
 import chromadb
@@ -20,10 +13,8 @@ EMBEDDING_MODEL = "gemini-embedding-2"
 EMBEDDING_DIMENSIONS = 768
 
 
-# USE CASE: Generate Gemini embeddings for contract clauses and user questions.
+# embeddings clauses and user questions.
 class GeminiEmbeddingFunction(EmbeddingFunction):
-
-    # USE CASE: Initialize the Gemini embedding client using the configured API key.
     def __init__(
         self,
         model_name: str = EMBEDDING_MODEL,
@@ -38,19 +29,16 @@ class GeminiEmbeddingFunction(EmbeddingFunction):
         self.model_name = model_name
         self.dimensions = dimensions
 
-    # USE CASE: Provide ChromaDB with a stable identifier for the embedding function.
     @staticmethod
     def name() -> str:
         return "gemini_embedding_function"
 
-    # USE CASE: Provide safe configuration details for ChromaDB serialization.
     def get_config(self) -> dict:
         return {
             "model_name": self.model_name,
             "dimensions": self.dimensions
         }
 
-    # USE CASE: Reconstruct the Gemini embedding function from ChromaDB configuration.
     @staticmethod
     def build_from_config(config: dict):
         return GeminiEmbeddingFunction(
@@ -58,7 +46,7 @@ class GeminiEmbeddingFunction(EmbeddingFunction):
             dimensions=config["dimensions"]
         )
 
-    # USE CASE: Generate document embeddings for contract clauses.
+    #document embeddings for contract clauses.
     def __call__(self, input):
         embeddings = []
 
@@ -76,7 +64,7 @@ class GeminiEmbeddingFunction(EmbeddingFunction):
 
         return embeddings
 
-    # USE CASE: Generate query embeddings for semantic contract searches.
+    # query embeddings for semantic contract searches.
     def embed_query(self, input):
         embeddings = []
 
@@ -95,7 +83,7 @@ class GeminiEmbeddingFunction(EmbeddingFunction):
         return embeddings
 
 
-# USE CASE: Initialize persistent ChromaDB with Gemini-powered embeddings.
+#ChromaDB Gemini-powered embeddings.
 def initialize_vector_store():
 
     client = chromadb.PersistentClient(
@@ -113,7 +101,7 @@ def initialize_vector_store():
     return collection
 
 
-# USE CASE: Store the latest version of a contract without retaining stale clauses.
+# retaining stale clauses.
 def store_clauses(clauses: list[dict], source: str):
 
     if not clauses:
@@ -147,12 +135,12 @@ def store_clauses(clauses: list[dict], source: str):
 
         ids.append(f"{source}_{clause['clause_id']}")
 
-    # Remove older records belonging to this exact source.
+    # Remove older records.
     collection.delete(
         where={"source": source}
     )
 
-    # Insert the latest contract clauses.
+    #latest contract clauses.
     collection.upsert(
         ids=ids,
         documents=documents,
