@@ -1,14 +1,9 @@
 
-# ============================================================
-# PROJECT: AI LEGAL ADVISOR
-# MODULE: Risk Analyzer Tests
-# PURPOSE: Test missing clauses, risky wording, and contradictions.
-# ============================================================
+#  Test missing clauses, risky wording, and contradictions.
 
 from app.services.risk_analyzer import analyze_contract_risks
 
-
-# USE CASE: Verify that missing required clauses are detected in a contract.
+# Verify that missing required clauses are detected in a contract.
 def test_detect_missing_clauses():
 
     clauses = [
@@ -33,7 +28,7 @@ def test_detect_missing_clauses():
     assert "contract_duration" in missing_names
 
 
-# USE CASE: Verify that unlimited liability and termination without notice are flagged as risky.
+# Verify that unlimited liability and termination without notice are flagged as risky.
 def test_detect_risky_clauses():
 
     clauses = [
@@ -62,7 +57,7 @@ def test_detect_risky_clauses():
     assert "termination" in risky_names
 
 
-# USE CASE: Verify that different payment deadlines are flagged for manual review.
+# Verify that different payment deadlines are flagged for manual review.
 def test_detect_payment_contradictions():
 
     clauses = [
@@ -90,7 +85,7 @@ def test_detect_payment_contradictions():
     assert contradiction["detected_deadlines_days"] == [15, 30]
 
 
-# USE CASE: Verify that payment and invoice submission deadlines are not automatically treated as contradictions.
+# Verify that payment and invoice submission deadlines are not automatically treated as contradictions.
 def test_different_obligations_are_not_payment_contradictions():
 
     clauses = [
@@ -113,7 +108,7 @@ def test_different_obligations_are_not_payment_contradictions():
     assert result["contradictions"] == []
 
 
-# USE CASE: Verify that an empty contract returns no risk findings.
+# Verify that an empty contract returns no risk findings.
 def test_empty_contract():
 
     result = analyze_contract_risks([])
@@ -125,7 +120,7 @@ def test_empty_contract():
     assert result["contradictions"] == []
 
 
-# USE CASE: Verify that invalid clause input is rejected instead of silently analyzed.
+# Verify that invalid clause input is rejected instead of silently analyzed.
 def test_invalid_clause_input():
 
     try:
@@ -136,7 +131,7 @@ def test_invalid_clause_input():
         raise AssertionError("Expected TypeError was not raised.")
 
 
-# USE CASE: Verify that every detected risk is counted in the consolidated report.
+# Verify that every detected risk is counted in the consolidated report.
 def test_total_findings_count():
 
     clauses = [
