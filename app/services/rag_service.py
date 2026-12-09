@@ -1,14 +1,9 @@
 
-# ============================================================
-# PROJECT: AI LEGAL ADVISOR
-# MODULE: RAG Service
-# PURPOSE: Retrieve relevant contract clauses using semantic search.
-# ============================================================
+# Retrieve relevant contract clauses using semantic search.
 
 from app.database.vector_store import initialize_vector_store
 
-
-# USE CASE: Retrieve relevant clauses from a contract using a natural-language question.
+# Retrieve relevant clauses from a contract using a natural-language question.
 def retrieve_relevant_clauses(
     question: str,
     source: str,
