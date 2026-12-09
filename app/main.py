@@ -1,10 +1,3 @@
-
-# ============================================================
-# PROJECT: AI LEGAL ADVISOR
-# MODULE: Main Application
-# PURPOSE: Initialize and configure the FastAPI application.
-# ============================================================
-
 from fastapi import FastAPI
 
 from app.api.routes import router
@@ -19,7 +12,7 @@ app = FastAPI(
 app.include_router(router)
 
 
-# USE CASE: Provide a health-check endpoint to verify that the API server is running.
+# the API server is running.
 @app.get("/")
 def health_check():
 
